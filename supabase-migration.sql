@@ -55,6 +55,10 @@ CREATE TABLE IF NOT EXISTS payments (
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS dodo_payment_id VARCHAR(255);
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS dodo_subscription_id VARCHAR(255);
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS billing_cycle VARCHAR(20) DEFAULT 'monthly';
 
 CREATE INDEX IF NOT EXISTS idx_payments_user_id ON payments(user_id);
 CREATE INDEX IF NOT EXISTS idx_payments_dodo_sub ON payments(dodo_subscription_id);
@@ -68,6 +72,7 @@ CREATE TABLE IF NOT EXISTS content_views (
   action VARCHAR(30) DEFAULT 'view',
   viewed_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE content_views ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES users(id) ON DELETE CASCADE;
 ALTER TABLE content_views ADD COLUMN IF NOT EXISTS action VARCHAR(30) DEFAULT 'view';
 CREATE INDEX IF NOT EXISTS idx_content_views_user_id ON content_views(user_id);
 CREATE INDEX IF NOT EXISTS idx_content_views_content_id ON content_views(content_id);
@@ -80,6 +85,7 @@ CREATE TABLE IF NOT EXISTS bookmarks (
   created_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(user_id, content_id)
 );
+ALTER TABLE bookmarks ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES users(id) ON DELETE CASCADE;
 CREATE INDEX IF NOT EXISTS idx_bookmarks_user_id ON bookmarks(user_id);
 
 -- 5. Interactive Micro-Courses (Video-free)
